@@ -1,0 +1,191 @@
+{
+  "entities": {
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Allowlisted owner Firebase UID document granting /admin access. Managed server-side or via Firebase console.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "description": "Owner Firebase UID" },
+        "email": { "type": "string", "description": "Owner email" },
+        "role": { "type": "string", "enum": ["OWNER", "ADMIN"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["uid", "role", "createdAt"]
+    },
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated customer profile and default delivery address (PII isolated per userId).",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Firebase Auth UID" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "phone": { "type": "string" },
+        "addressLabel": { "type": "string" },
+        "addressLine": { "type": "string" },
+        "landmark": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "displayName", "createdAt", "updatedAt"]
+    },
+    "StoreConfig": {
+      "title": "StoreConfig",
+      "description": "Global delivery and fee configuration displayed in the header and checkout bill.",
+      "type": "object",
+      "properties": {
+        "storeName": { "type": "string" },
+        "deliveryEtaMinutes": { "type": "integer" },
+        "freeDeliveryThreshold": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "handlingFee": { "type": "number" },
+        "storeOpen": { "type": "boolean" },
+        "announcement": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["storeName", "deliveryEtaMinutes", "freeDeliveryThreshold", "deliveryFee", "handlingFee", "storeOpen", "createdAt", "updatedAt"]
+    },
+    "Category": {
+      "title": "Category",
+      "description": "Product category strictly organizing catalog sections and horizontal category pills.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "shortName": { "type": "string" },
+        "iconKey": { "type": "string" },
+        "tintHex": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["name", "shortName", "iconKey", "tintHex", "sortOrder", "active", "createdAt", "updatedAt"]
+    },
+    "Product": {
+      "title": "Product",
+      "description": "Customer-facing product catalog document with lazy 3D model URL and fallback geometry metadata. Cost/margin fields are strictly excluded.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "categoryId": { "type": "string" },
+        "unit": { "type": "string" },
+        "description": { "type": "string" },
+        "price": { "type": "number" },
+        "mrp": { "type": "number" },
+        "stockCount": { "type": "integer" },
+        "inStock": { "type": "boolean" },
+        "featured": { "type": "boolean" },
+        "vegType": { "type": "string", "enum": ["VEG", "NON_VEG", "NONE"] },
+        "model3dUrl": { "type": "string" },
+        "model3dFileName": { "type": "string" },
+        "model3dFallbackType": { "type": "string" },
+        "model3dColorHex": { "type": "string" },
+        "model3dSecondaryColorHex": { "type": "string" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["name", "categoryId", "unit", "price", "mrp", "stockCount", "inStock", "featured", "vegType", "model3dFallbackType", "model3dColorHex", "model3dSecondaryColorHex", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "ProductMargin": {
+      "title": "ProductMargin",
+      "description": "Owner-only cost price, margin percent, SKU, and supplier metadata isolated from customer reads.",
+      "type": "object",
+      "properties": {
+        "productId": { "type": "string" },
+        "costPrice": { "type": "number" },
+        "marginPercent": { "type": "number" },
+        "supplierName": { "type": "string" },
+        "sku": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["productId", "costPrice", "marginPercent", "createdAt", "updatedAt"]
+    },
+    "Banner": {
+      "title": "Banner",
+      "description": "Promotional banner displayed on the home screen carousel and controlled from /admin.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string" },
+        "subtitle": { "type": "string" },
+        "badgeText": { "type": "string" },
+        "promoCode": { "type": "string" },
+        "discountPercent": { "type": "integer" },
+        "categoryId": { "type": "string" },
+        "artworkKey": { "type": "string" },
+        "bgColorHex": { "type": "string" },
+        "textColorHex": { "type": "string" },
+        "active": { "type": "boolean" },
+        "sortOrder": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["title", "subtitle", "artworkKey", "bgColorHex", "textColorHex", "active", "sortOrder", "createdAt", "updatedAt"]
+    },
+    "Order": {
+      "title": "Order",
+      "description": "Customer quick-commerce order with embedded bounded line items and real-time fulfillment status.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerEmail": { "type": "string" },
+        "orderNumber": { "type": "string" },
+        "status": { "type": "string", "enum": ["PLACED", "PACKED", "OUT_FOR_DELIVERY", "DELIVERED", "CANCELLED"] },
+        "items": { "type": "array", "description": "Bounded list of 1..40 OrderLineItem maps" },
+        "itemCount": { "type": "integer" },
+        "subtotal": { "type": "number" },
+        "discountAmount": { "type": "number" },
+        "couponCode": { "type": "string" },
+        "deliveryFee": { "type": "number" },
+        "handlingFee": { "type": "number" },
+        "tipAmount": { "type": "number" },
+        "grandTotal": { "type": "number" },
+        "deliveryAddress": { "type": "string" },
+        "addressLabel": { "type": "string" },
+        "paymentMethod": { "type": "string", "enum": ["COD", "UPI_ON_DELIVERY", "CARD_ON_DELIVERY"] },
+        "etaMinutes": { "type": "integer" },
+        "deliveryPartner": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Client writes FieldValue.serverTimestamp()" }
+      },
+      "required": ["userId", "customerName", "orderNumber", "status", "items", "itemCount", "subtotal", "discountAmount", "deliveryFee", "handlingFee", "tipAmount", "grandTotal", "deliveryAddress", "addressLabel", "paymentMethod", "etaMinutes", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/admins/{adminUid}": {
+      "schema": { "$ref": "AdminRecord" },
+      "description": "Allowlisted owner UIDs locked from client writes."
+    },
+    "/users/{userId}": {
+      "schema": { "$ref": "UserProfile" },
+      "description": "Per-user customer profile and delivery address."
+    },
+    "/store_config/{configId}": {
+      "schema": { "$ref": "StoreConfig" },
+      "description": "Public store delivery settings controlled by admin."
+    },
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "Category" },
+      "description": "Store product categories managed by admin."
+    },
+    "/products/{productId}": {
+      "schema": { "$ref": "Product" },
+      "description": "Public quick-commerce products with 3D metadata managed by admin."
+    },
+    "/product_margins/{productId}": {
+      "schema": { "$ref": "ProductMargin" },
+      "description": "Owner-only cost prices and margins isolated from customers."
+    },
+    "/banners/{bannerId}": {
+      "schema": { "$ref": "Banner" },
+      "description": "Promotional carousel banners managed by admin."
+    },
+    "/orders/{orderId}": {
+      "schema": { "$ref": "Order" },
+      "description": "Customer orders isolated per userId, with full management by admin."
+    }
+  }
+}

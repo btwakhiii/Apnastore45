@@ -1,0 +1,6 @@
+{
+  "name": "Apna Store",
+  "description": "Quick-commerce grocery delivery with interactive 3D product previews, live order tracking, and an owner-only admin panel.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
